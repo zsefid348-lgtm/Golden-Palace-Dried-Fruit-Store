@@ -1,0 +1,439 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خشکبار طلایی - فروشگاه آنلاین خشکبار و آجیل</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .cart-item {
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .category-card {
+            transition: all 0.3s ease;
+        }
+        
+        .category-card:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4">
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div class="text-2xl">🥜</div>
+                    <h1 class="text-2xl font-bold text-amber-600">خشکبار طلایی</h1>
+                </div>
+                
+                <nav class="hidden md:flex items-center space-x-8 space-x-reverse">
+                    <a href="#home" class="text-gray-700 hover:text-amber-600 font-medium transition-colors">خانه</a>
+                    <a href="#products" class="text-gray-700 hover:text-amber-600 font-medium transition-colors">محصولات</a>
+                    <a href="#categories" class="text-gray-700 hover:text-amber-600 font-medium transition-colors">دسته‌بندی</a>
+                    <a href="#about" class="text-gray-700 hover:text-amber-600 font-medium transition-colors">درباره ما</a>
+                    <a href="#contact" class="text-gray-700 hover:text-amber-600 font-medium transition-colors">تماس</a>
+                    <a href="#blog" class="text-gray-700 hover:text-amber-600 font-medium transition-colors">وبلاگ</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <button class="text-gray-600 hover:text-amber-600 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+                    <button onclick="toggleCart()" class="relative text-gray-600 hover:text-amber-600 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 01-2 2H9a2 2 0 01-2-2v-6m8 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01"></path>
+                        </svg>
+                        <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-5xl font-bold mb-6">بهترین خشکبار و آجیل</h2>
+            <p class="text-xl mb-8 opacity-90">با کیفیت درجه یک و قیمت مناسب</p>
+            <button onclick="scrollToProducts()" class="bg-amber-500 hover:bg-amber-600 text-white px-8 py-3 rounded-full font-semibold transition-colors">
+                مشاهده محصولات
+            </button>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section id="categories" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl font-bold text-center mb-12 text-gray-800">دسته‌بندی محصولات</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="category-card bg-gradient-to-br from-orange-100 to-orange-200 p-6 rounded-xl text-center cursor-pointer">
+                    <div class="text-4xl mb-3">🥜</div>
+                    <h4 class="font-semibold text-gray-800">آجیل</h4>
+                </div>
+                <div class="category-card bg-gradient-to-br from-red-100 to-red-200 p-6 rounded-xl text-center cursor-pointer">
+                    <div class="text-4xl mb-3">🍇</div>
+                    <h4 class="font-semibold text-gray-800">میوه خشک</h4>
+                </div>
+                <div class="category-card bg-gradient-to-br from-yellow-100 to-yellow-200 p-6 rounded-xl text-center cursor-pointer">
+                    <div class="text-4xl mb-3">🌰</div>
+                    <h4 class="font-semibold text-gray-800">بادام و فندق</h4>
+                </div>
+                <div class="category-card bg-gradient-to-br from-green-100 to-green-200 p-6 rounded-xl text-center cursor-pointer">
+                    <div class="text-4xl mb-3">🥨</div>
+                    <h4 class="font-semibold text-gray-800">تنقلات</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h3 class="text-3xl font-bold text-center mb-12 text-gray-800">محصولات پرفروش</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="productsGrid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h3 class="text-3xl font-bold mb-8 text-gray-800">درباره خشکبار طلایی</h3>
+                <p class="text-lg text-gray-600 mb-6">
+                    ما با بیش از ۱۵ سال تجربه در زمینه فروش خشکبار و آجیل، متعهد به ارائه بهترین کیفیت و خدمات به مشتریان عزیز هستیم.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                    <div class="text-center">
+                        <div class="text-4xl mb-4">✅</div>
+                        <h4 class="font-semibold mb-2">کیفیت تضمینی</h4>
+                        <p class="text-gray-600">تمام محصولات با بالاترین کیفیت</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl mb-4">🚚</div>
+                        <h4 class="font-semibold mb-2">ارسال سریع</h4>
+                        <p class="text-gray-600">ارسال رایگان برای خریدهای بالای ۵۰۰ هزار تومان</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl mb-4">💯</div>
+                        <h4 class="font-semibold mb-2">رضایت مشتری</h4>
+                        <p class="text-gray-600">بیش از ۱۰۰۰ مشتری راضی</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-16 bg-gray-800 text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h3 class="text-3xl font-bold text-center mb-12">تماس با ما</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <div>
+                        <h4 class="text-xl font-semibold mb-6">اطلاعات تماس</h4>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <span class="ml-3">📞</span>
+                                <span>۰۲۱-۱۲۳۴۵۶۷۸</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="ml-3">📱</span>
+                                <span>۰۹۱۲-۳۴۵۶۷۸۹</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="ml-3">✉️</span>
+                                <span>info@khoshkbar-talayi.com</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="ml-3">📍</span>
+                                <span>تهران، خیابان ولیعصر، پلاک ۱۲۳</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-semibold mb-6">پیام بگذارید</h4>
+                        <form class="space-y-4">
+                            <input type="text" placeholder="نام و نام خانوادگی" class="w-full p-3 rounded-lg bg-gray-700 text-white placeholder-gray-400">
+                            <input type="email" placeholder="ایمیل" class="w-full p-3 rounded-lg bg-gray-700 text-white placeholder-gray-400">
+                            <textarea placeholder="پیام شما" rows="4" class="w-full p-3 rounded-lg bg-gray-700 text-white placeholder-gray-400"></textarea>
+                            <button type="submit" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                                ارسال پیام
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h5 class="font-semibold mb-4">خشکبار طلایی</h5>
+                    <p class="text-gray-400">بهترین خشکبار و آجیل با کیفیت درجه یک</p>
+                </div>
+                <div>
+                    <h5 class="font-semibold mb-4">لینک‌های مفید</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">سوالات متداول</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">شرایط و قوانین</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">حریم خصوصی</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">راهنمای خرید</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-semibold mb-4">خدمات مشتریان</h5>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">پیگیری سفارش</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">مرجوعی کالا</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">گارانتی</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">پشتیبانی</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="font-semibold mb-4">شبکه‌های اجتماعی</h5>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">📘</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">📷</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">🐦</a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">📱</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; ۱۴۰۳ خشکبار طلایی. تمامی حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cartSidebar" class="fixed top-0 right-0 h-full w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="p-6 border-b">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-semibold">سبد خرید</h3>
+                <button onclick="toggleCart()" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <div id="cartItems" class="flex-1 overflow-y-auto p-6">
+            <p class="text-gray-500 text-center">سبد خرید شما خالی است</p>
+        </div>
+        
+        <div id="cartFooter" class="border-t p-6 hidden">
+            <div class="flex justify-between items-center mb-4">
+                <span class="font-semibold">مجموع:</span>
+                <span id="cartTotal" class="font-bold text-lg text-amber-600">۰ تومان</span>
+            </div>
+            <button onclick="checkout()" class="w-full bg-amber-500 hover:bg-amber-600 text-white py-3 rounded-lg font-semibold transition-colors">
+                تکمیل خرید
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div id="cartOverlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-40" onclick="toggleCart()"></div>
+
+    <script>
+        // Sample products data
+        const products = [
+            { id: 1, name: 'بادام زمینی درجه یک', price: 45000, image: '🥜', category: 'آجیل' },
+            { id: 2, name: 'کشمش آفتابی', price: 35000, image: '🍇', category: 'میوه خشک' },
+            { id: 3, name: 'بادام شیرین', price: 120000, image: '🌰', category: 'بادام و فندق' },
+            { id: 4, name: 'انجیر خشک', price: 65000, image: '🥭', category: 'میوه خشک' },
+            { id: 5, name: 'فندق ترک', price: 150000, image: '🌰', category: 'بادام و فندق' },
+            { id: 6, name: 'خرما مضافتی', price: 55000, image: '🍯', category: 'میوه خشک' },
+            { id: 7, name: 'گردو درجه یک', price: 180000, image: '🥜', category: 'آجیل' },
+            { id: 8, name: 'پسته اکبری', price: 220000, image: '🥜', category: 'آجیل' }
+        ];
+
+        let cart = [];
+
+        // Load products
+        function loadProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = products.map(product => `
+                <div class="product-card bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="p-6 text-center">
+                        <div class="text-6xl mb-4">${product.image}</div>
+                        <h4 class="font-semibold text-lg mb-2 text-gray-800">${product.name}</h4>
+                        <p class="text-gray-600 mb-4">${product.category}</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl font-bold text-amber-600">${product.price.toLocaleString()} تومان</span>
+                            <button onclick="addToCart(${product.id})" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-lg font-medium transition-colors">
+                                افزودن
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Add to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+            
+            updateCartUI();
+            showCartNotification();
+        }
+
+        // Remove from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        // Update quantity
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartUI();
+                }
+            }
+        }
+
+        // Update cart UI
+        function updateCartUI() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartFooter = document.getElementById('cartFooter');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            cartCount.textContent = totalItems;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-500 text-center">سبد خرید شما خالی است</p>';
+                cartFooter.classList.add('hidden');
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item flex items-center justify-between p-4 border-b">
+                        <div class="flex items-center">
+                            <span class="text-2xl ml-3">${item.image}</span>
+                            <div>
+                                <h5 class="font-medium">${item.name}</h5>
+                                <p class="text-gray-600">${item.price.toLocaleString()} تومان</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <button onclick="updateQuantity(${item.id}, -1)" class="bg-gray-200 hover:bg-gray-300 w-8 h-8 rounded-full flex items-center justify-center">-</button>
+                            <span class="mx-3 font-medium">${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.id}, 1)" class="bg-gray-200 hover:bg-gray-300 w-8 h-8 rounded-full flex items-center justify-center">+</button>
+                            <button onclick="removeFromCart(${item.id})" class="mr-3 text-red-500 hover:text-red-700">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+                
+                cartTotal.textContent = `${totalPrice.toLocaleString()} تومان`;
+                cartFooter.classList.remove('hidden');
+            }
+        }
+
+        // Toggle cart
+        function toggleCart() {
+            const sidebar = document.getElementById('cartSidebar');
+            const overlay = document.getElementById('cartOverlay');
+            
+            sidebar.classList.toggle('translate-x-full');
+            overlay.classList.toggle('hidden');
+        }
+
+        // Show cart notification
+        function showCartNotification() {
+            // Simple notification - could be enhanced
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-20 right-4 bg-green-500 text-white px-4 py-2 rounded-lg z-50';
+            notification.textContent = 'محصول به سبد خرید اضافه شد';
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 2000);
+        }
+
+        // Checkout function
+        function checkout() {
+            if (cart.length === 0) return;
+            
+            alert('این یک نمونه است. در سایت واقعی، شما به صفحه پرداخت هدایت می‌شوید.');
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        // Scroll to products
+        function scrollToProducts() {
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProducts();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97d1fe1f946b085b',t:'MTc1NzUzOTQ3MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
